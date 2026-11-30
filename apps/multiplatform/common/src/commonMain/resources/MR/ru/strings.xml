@@ -2946,7 +2946,7 @@
 
   <!-- UITP connection by number -->
   <string name="uitp_connect_by_number">Подключиться по номеру</string>
-  <string name="uitp_my_number">Мой номер UITP</string>
+  <string name="uitp_my_number">??? ?????????? ????? UITP</string>
   <string name="uitp_copy_number">Скопировать номер</string>
   <string name="uitp_number_copied">Скопировано</string>
   <string name="uitp_preparing_number">Получение вашего номера…</string>

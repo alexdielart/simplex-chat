@@ -3255,7 +3255,7 @@
 
   <!-- UITP connection by number -->
   <string name="uitp_connect_by_number">Connect by number</string>
-  <string name="uitp_my_number">My UITP number</string>
+  <string name="uitp_my_number">My internal UITP number</string>
   <string name="uitp_copy_number">Copy my number</string>
   <string name="uitp_number_copied">Copied</string>
   <string name="uitp_preparing_number">Preparing your number…</string>

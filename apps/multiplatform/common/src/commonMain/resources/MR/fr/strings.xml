@@ -2871,7 +2871,7 @@
 
   <!-- UITP connection by number -->
   <string name="uitp_connect_by_number">Se connecter par numéro</string>
-  <string name="uitp_my_number">Mon numéro UITP</string>
+  <string name="uitp_my_number">Mon num?ro interne UITP</string>
   <string name="uitp_copy_number">Copier mon numéro</string>
   <string name="uitp_number_copied">Copié</string>
   <string name="uitp_preparing_number">Obtention de votre numéro…</string>
