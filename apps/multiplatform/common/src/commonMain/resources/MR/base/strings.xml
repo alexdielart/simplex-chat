@@ -3270,4 +3270,13 @@
   <string name="uitp_connection_failed">Connection failed. Please try again.</string>
   <string name="uitp_number_android_only">Connection by number is available on Android only.</string>
   <string name="uitp_user_agreement">User Agreement</string>
+  <string name="uitp_access_checking">Checking access…</string>
+  <string name="uitp_access_disabled_title">Access is not active</string>
+  <string name="uitp_access_disabled_description">Activate your access to continue using the app.</string>
+  <string name="uitp_access_pending_title">Activation pending</string>
+  <string name="uitp_access_pending_description">Your activation has not been confirmed yet.</string>
+  <string name="uitp_access_installation_id">Installation ID</string>
+  <string name="uitp_access_check_activation">Check activation</string>
+  <string name="uitp_access_unavailable_title">Unable to verify access</string>
+  <string name="uitp_access_unavailable_description">The access server is unavailable. Check your connection and try again.</string>
 </resources>

@@ -2961,4 +2961,13 @@
   <string name="uitp_connection_failed">Не удалось подключиться. Попробуйте ещё раз.</string>
   <string name="uitp_number_android_only">Подключение по номеру доступно только на Android.</string>
   <string name="uitp_user_agreement">Пользовательское соглашение</string>
+  <string name="uitp_access_checking">Проверка доступа…</string>
+  <string name="uitp_access_disabled_title">Доступ не активирован</string>
+  <string name="uitp_access_disabled_description">Активируйте доступ, чтобы продолжить пользоваться приложением.</string>
+  <string name="uitp_access_pending_title">Ожидание активации</string>
+  <string name="uitp_access_pending_description">Ваша активация ещё не подтверждена.</string>
+  <string name="uitp_access_installation_id">Идентификатор установки</string>
+  <string name="uitp_access_check_activation">Проверить активацию</string>
+  <string name="uitp_access_unavailable_title">Не удалось проверить доступ</string>
+  <string name="uitp_access_unavailable_description">Сервер проверки доступа недоступен. Проверьте подключение к Интернету и попробуйте снова.</string>
 </resources>

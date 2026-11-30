@@ -1,6 +1,12 @@
 package chat.simplex.common.platform
 
 import androidx.compose.foundation.layout.*
+import android.app.Activity
+import androidx.compose.ui.platform.LocalContext
+import chat.simplex.common.helpers.saveAppLocale
+import chat.simplex.res.MR
+import dev.icerock.moko.resources.compose.stringResource
+import java.util.Locale
 import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.material.*
 import androidx.compose.runtime.Composable
@@ -34,21 +40,21 @@ fun AccessControlledAppScreen() {
 
     AccessUiState.CHECKING -> {
       AccessGateSurface {
-        DefaultProgressView("Checking access…")
+        DefaultProgressView(stringResource(MR.strings.uitp_access_checking))
       }
     }
 
     AccessUiState.DISABLED -> {
       ActivationScreen(
-        title = "Access is not active",
-        description = "Activate your access to continue using the app."
+        title = stringResource(MR.strings.uitp_access_disabled_title),
+        description = stringResource(MR.strings.uitp_access_disabled_description)
       )
     }
 
     AccessUiState.PENDING -> {
       ActivationScreen(
-        title = "Activation pending",
-        description = "Your activation has not been confirmed yet."
+        title = stringResource(MR.strings.uitp_access_pending_title),
+        description = stringResource(MR.strings.uitp_access_pending_description)
       )
     }
 
@@ -92,7 +98,7 @@ private fun ActivationScreen(
       Spacer(Modifier.height(32.dp))
 
       Text(
-        text = "Installation ID",
+        text = stringResource(MR.strings.uitp_access_installation_id),
         style = MaterialTheme.typography.subtitle1
       )
 
@@ -123,7 +129,7 @@ private fun ActivationScreen(
         },
         enabled = installationId.isNotEmpty()
       ) {
-        Text(if (copied) "✓ Copied" else "Copy")
+        Text(if (copied) "✓ " + stringResource(MR.strings.uitp_number_copied) else stringResource(MR.strings.copy_verb))
       }
 
       Spacer(Modifier.height(24.dp))
@@ -131,7 +137,7 @@ private fun ActivationScreen(
       Button(
         onClick = { AccessManager.retry() }
       ) {
-        Text("Check activation")
+        Text(stringResource(MR.strings.uitp_access_check_activation))
       }
     }
   }
@@ -148,7 +154,7 @@ private fun AccessUnavailableScreen() {
       verticalArrangement = Arrangement.Center
     ) {
       Text(
-        text = "Unable to verify access",
+        text = stringResource(MR.strings.uitp_access_unavailable_title),
         style = MaterialTheme.typography.h5,
         textAlign = TextAlign.Center
       )
@@ -156,7 +162,7 @@ private fun AccessUnavailableScreen() {
       Spacer(Modifier.height(12.dp))
 
       Text(
-        text = "The access server is unavailable. Check your connection and try again.",
+        text = stringResource(MR.strings.uitp_access_unavailable_description),
         textAlign = TextAlign.Center
       )
 
@@ -165,7 +171,56 @@ private fun AccessUnavailableScreen() {
       Button(
         onClick = { AccessManager.retry() }
       ) {
-        Text("Retry")
+        Text(stringResource(MR.strings.retry_verb))
+      }
+    }
+  }
+}
+
+@Composable
+private fun AccessLanguageSelector() {
+  val context = LocalContext.current
+  var expanded by remember { mutableStateOf(false) }
+
+  val languages = linkedMapOf(
+    "en" to "English",
+    "ru" to "Русский",
+    "es" to "Español",
+    "fr" to "Français"
+  )
+
+  val currentCode =
+    appPrefs.appLanguage.get() ?: Locale.getDefault().language
+
+  val currentName = languages[currentCode] ?: "English"
+
+  Box {
+    TextButton(onClick = { expanded = true }) {
+      Text("🌐 $currentName ▾")
+    }
+
+    DropdownMenu(
+      expanded = expanded,
+      onDismissRequest = { expanded = false }
+    ) {
+      languages.forEach { (code, name) ->
+        DropdownMenuItem(
+          onClick = {
+            expanded = false
+            val activity = context as? Activity
+
+            if (activity != null) {
+              activity.saveAppLocale(
+                appPrefs.appLanguage,
+                code
+              )
+            }
+          }
+        ) {
+          Text(
+            if (currentCode == code) "✓ $name" else name
+          )
+        }
       }
     }
   }
@@ -181,7 +236,28 @@ private fun AccessGateSurface(
       color = MaterialTheme.colors.background,
       contentColor = MaterialTheme.colors.onBackground
     ) {
-      content()
+      Column(
+        Modifier
+          .fillMaxSize()
+          .systemBarsPadding()
+      ) {
+        Row(
+          Modifier
+            .fillMaxWidth()
+            .padding(horizontal = 12.dp),
+          horizontalArrangement = Arrangement.End
+        ) {
+          AccessLanguageSelector()
+        }
+
+        Box(
+          Modifier
+            .weight(1f)
+            .fillMaxWidth()
+        ) {
+          content()
+        }
+      }
     }
   }
 }

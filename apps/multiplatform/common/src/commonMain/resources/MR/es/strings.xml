@@ -2893,4 +2893,13 @@
   <string name="uitp_connection_failed">Error de conexión. Inténtalo de nuevo.</string>
   <string name="uitp_number_android_only">La conexión por número solo está disponible en Android.</string>
   <string name="uitp_user_agreement">Acuerdo de usuario</string>
+  <string name="uitp_access_checking">Comprobando acceso…</string>
+  <string name="uitp_access_disabled_title">Acceso no activado</string>
+  <string name="uitp_access_disabled_description">Activa tu acceso para seguir utilizando la aplicación.</string>
+  <string name="uitp_access_pending_title">Activación pendiente</string>
+  <string name="uitp_access_pending_description">Tu activación aún no ha sido confirmada.</string>
+  <string name="uitp_access_installation_id">ID de instalación</string>
+  <string name="uitp_access_check_activation">Comprobar activación</string>
+  <string name="uitp_access_unavailable_title">No se pudo verificar el acceso</string>
+  <string name="uitp_access_unavailable_description">El servidor de acceso no está disponible. Comprueba tu conexión e inténtalo de nuevo.</string>
 </resources>
