@@ -2885,4 +2885,13 @@
   <string name="uitp_lookup_failed">Impossible de se connecter à ce numéro. Vérifiez le numéro et votre accès à Messenger.</string>
   <string name="uitp_connection_failed">Échec de la connexion. Veuillez réessayer.</string>
   <string name="uitp_number_android_only">La connexion par numéro est disponible uniquement sur Android.</string>
+  <string name="uitp_access_checking">Vérification de l’accès…</string>
+  <string name="uitp_access_disabled_title">Accès non activé</string>
+  <string name="uitp_access_disabled_description">Activez votre accès pour continuer à utiliser l’application.</string>
+  <string name="uitp_access_pending_title">Activation en attente</string>
+  <string name="uitp_access_pending_description">Votre activation n’a pas encore été confirmée.</string>
+  <string name="uitp_access_installation_id">Identifiant d’installation</string>
+  <string name="uitp_access_check_activation">Vérifier l’activation</string>
+  <string name="uitp_access_unavailable_title">Impossible de vérifier l’accès</string>
+  <string name="uitp_access_unavailable_description">Le serveur de contrôle d’accès est indisponible. Vérifiez votre connexion et réessayez.</string>
 </resources>
