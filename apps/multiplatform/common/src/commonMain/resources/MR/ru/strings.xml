@@ -1204,7 +1204,7 @@
     <string name="dark_theme">Тёмная тема</string>
     <string name="import_theme">Импорт темы</string>
     <string name="import_theme_error">Ошибка импорта темы</string>
-    <string name="theme_simplex">SimpleX</string>
+    <string name="theme_simplex">UITP Connect</string>
     <string name="color_secondary">Вторичный</string>
     <string name="color_surface">Меню и диалоги</string>
     <string name="export_theme">Экспорт темы</string>
