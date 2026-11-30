@@ -140,11 +140,13 @@ fun MorePrivacyView(chatModel: ChatModel) {
             chatModel.draftChatId.value = null
           }
         })
-      SettingsPreferenceItem(
-        painterResource(MR.images.ic_tag),
-        stringResource(MR.strings.verify_simplex_names),
-        chatModel.controller.appPrefs.privacyVerifySimplexNames
-      )
+      if (!appPlatform.isAndroid) {
+        SettingsPreferenceItem(
+          painterResource(MR.images.ic_tag),
+          stringResource(MR.strings.verify_simplex_names),
+          chatModel.controller.appPrefs.privacyVerifySimplexNames
+        )
+      }
       // hidden until message signing is user-facing (recipient-only stage)
 //      SettingsPreferenceItem(
 //        painterResource(MR.images.ic_verified),

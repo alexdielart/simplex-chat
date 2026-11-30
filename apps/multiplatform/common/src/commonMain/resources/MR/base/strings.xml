@@ -3269,4 +3269,5 @@
   <string name="uitp_lookup_failed">Could not connect to this number. Check the number and your Messenger access.</string>
   <string name="uitp_connection_failed">Connection failed. Please try again.</string>
   <string name="uitp_number_android_only">Connection by number is available on Android only.</string>
+  <string name="uitp_user_agreement">User Agreement</string>
 </resources>

@@ -2885,4 +2885,5 @@
   <string name="uitp_lookup_failed">Impossible de se connecter à ce numéro. Vérifiez le numéro et votre accès à Messenger.</string>
   <string name="uitp_connection_failed">Échec de la connexion. Veuillez réessayer.</string>
   <string name="uitp_number_android_only">La connexion par numéro est disponible uniquement sur Android.</string>
+  <string name="uitp_user_agreement">Contrat d’utilisation</string>
 </resources>

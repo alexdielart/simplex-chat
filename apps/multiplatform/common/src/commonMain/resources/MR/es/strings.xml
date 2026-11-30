@@ -2892,4 +2892,5 @@
   <string name="uitp_lookup_failed">No se pudo conectar con este número. Comprueba el número y tu acceso a Messenger.</string>
   <string name="uitp_connection_failed">Error de conexión. Inténtalo de nuevo.</string>
   <string name="uitp_number_android_only">La conexión por número solo está disponible en Android.</string>
+  <string name="uitp_user_agreement">Acuerdo de usuario</string>
 </resources>

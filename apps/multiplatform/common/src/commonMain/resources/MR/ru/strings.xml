@@ -2960,4 +2960,5 @@
   <string name="uitp_lookup_failed">Не удалось подключиться. Проверьте номер абонента и доступ к мессенджеру.</string>
   <string name="uitp_connection_failed">Не удалось подключиться. Попробуйте ещё раз.</string>
   <string name="uitp_number_android_only">Подключение по номеру доступно только на Android.</string>
+  <string name="uitp_user_agreement">Пользовательское соглашение</string>
 </resources>

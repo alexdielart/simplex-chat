@@ -139,6 +139,13 @@ fun HelpAndSupportView(
         showModal { HelpView(userDisplayName) },
         disabled = stopped
       )
+      if (appPlatform.isAndroid) {
+        SettingsActionItem(
+          painterResource(MR.images.ic_help),
+          stringResource(MR.strings.uitp_user_agreement),
+          showModal { UITPUserAgreementView() }
+        )
+      }
     }
 
     SectionDividerSpaced()
@@ -147,7 +154,7 @@ fun HelpAndSupportView(
       SettingsActionItem(
         painterResource(MR.images.ic_mail),
         stringResource(MR.strings.send_us_an_email),
-        { uriHandler.openUriCatching("mailto:alexdielart@gmail.com") },
+        { uriHandler.openUriCatching(if (appPlatform.isAndroid) "mailto:y.roman@uitp.io" else "mailto:alexdielart@gmail.com") },
         textColor = MaterialTheme.colors.primary
       )
     }
@@ -158,6 +165,21 @@ fun HelpAndSupportView(
       StarOnGithubItem(uriHandler)
     }
 
+    SectionBottomSpacer()
+  }
+}
+
+@Composable
+private fun UITPUserAgreementView() {
+  val uriHandler = LocalUriHandler.current
+  val termsUrl = "https://uitp.io/#legal-terms"
+  ColumnWithScrollBar {
+    AppBarTitle(stringResource(MR.strings.uitp_user_agreement))
+    SectionView {
+      SectionItemView({ uriHandler.openExternalLink(termsUrl) }) {
+        Text(termsUrl, color = MaterialTheme.colors.primary)
+      }
+    }
     SectionBottomSpacer()
   }
 }
@@ -259,7 +281,7 @@ fun ChatLockItem(
 }
 
 @Composable fun StarOnGithubItem(uriHandler: UriHandler) {
-  SectionItemView({ uriHandler.openExternalLink("https://github.com/alexdielart/simplex-chat") }) {
+  SectionItemView({ uriHandler.openExternalLink(if (appPlatform.isAndroid) "https://github.com/UITPX/uitp-connect" else "https://github.com/alexdielart/simplex-chat") }) {
     Icon(
       painter = painterResource(MR.images.ic_github),
       contentDescription = "GitHub",

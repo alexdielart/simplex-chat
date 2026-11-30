@@ -37,7 +37,9 @@ fun VersionInfoView(
   }
 
   LaunchedEffect(Unit) {
-    versionInfo.value = chatModel.controller.apiGetVersion()
+    if (!appPlatform.isAndroid) {
+      versionInfo.value = chatModel.controller.apiGetVersion()
+    }
   }
 
   ColumnWithScrollBar {
@@ -79,23 +81,25 @@ fun VersionInfoView(
           ))
         }
 
-        versionInfo.value?.let { info ->
-          Text(String.format(
-            stringResource(MR.strings.core_version),
-            info.version
-          ))
+        if (!appPlatform.isAndroid) {
+          versionInfo.value?.let { info ->
+            Text(String.format(
+              stringResource(MR.strings.core_version),
+              info.version
+            ))
 
-          val simplexmqCommit =
-            if (info.simplexmqCommit.length >= 7)
-              info.simplexmqCommit.substring(0, 7)
-            else
-              info.simplexmqCommit
+            val simplexmqCommit =
+              if (info.simplexmqCommit.length >= 7)
+                info.simplexmqCommit.substring(0, 7)
+              else
+                info.simplexmqCommit
 
-          Text(String.format(
-            stringResource(MR.strings.core_simplexmq_version),
-            info.simplexmqVersion,
-            simplexmqCommit
-          ))
+            Text(String.format(
+              stringResource(MR.strings.core_simplexmq_version),
+              info.simplexmqVersion,
+              simplexmqCommit
+            ))
+          }
         }
       }
     }
